@@ -47,9 +47,11 @@ def generate_playbook_cmd(conf, target: NodeSet, extra_vars: dict = {}):
     cmd = [
         f"cd {conf.ansible.project_dir}; ",
         "export ANSIBLE_STDOUT_CALLBACK=clushible; ",
+        "export ANSIBLE_CALLBACKS_ENABLED=null; ",
         f"{conf.clushible.mkdir} -p /var/tmp/clushible/;",
         f"CLUSHIBLE_LOCAL_FILE=$({conf.clushible.mktemp} '/var/tmp/clushible/{date_str}.XXX.log');",
         f"{conf.clushible.echo}" if conf.core.dry_run else "",
+        "/usr/bin/echo" if conf.core.dry_run else "",
         conf.ansible.playbook_cmd,
         f"-i {conf.ansible.inventory}",
         f"--forks {str(conf.ansible.forks)}",
